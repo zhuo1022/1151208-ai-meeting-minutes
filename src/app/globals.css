@@ -1,26 +1,103 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * 設計系統：暖白紙張 × 墨黑 × 朱紅
+ * 用法：bg-paper / text-ink / text-muted / border-line / bg-accent / bg-accent-soft …
+ */
+@theme {
+  --color-paper: #f7f4ee; /* 頁面底色（暖白紙） */
+  --color-surface: #ffffff; /* 卡片 */
+  --color-sand: #efe8dc; /* 次要底色 */
+  --color-line: #e6dfd3; /* 分隔線、邊框 */
+  --color-ink: #17171d; /* 主要文字 */
+  --color-muted: #5f5d66; /* 次要文字 */
+  --color-faint: #9a968f; /* 提示文字 */
+  --color-accent: #e14b31; /* 朱紅 */
+  --color-accent-deep: #b9351f;
+  --color-accent-soft: #fcebe6;
+  --color-marker: #ffe48a; /* 螢光筆底線 */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-geist-sans), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: var(--font-noto-serif-tc), "Songti TC", "PMingLiU", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --shadow-card: 0 1px 2px rgb(23 23 29 / 0.04), 0 8px 24px -12px rgb(23 23 29 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(23 23 29 / 0.05), 0 24px 48px -20px rgb(23 23 29 / 0.25);
+
+  --animate-wave: wave 1.1s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "palt" 1;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+/* 細緻的紙張顆粒感 */
+.paper-grain {
+  background-image: radial-gradient(rgb(23 23 29 / 0.035) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* 螢光筆畫底線 */
+.marker {
+  background: linear-gradient(transparent 62%, var(--color-marker) 62%, var(--color-marker) 92%, transparent 92%);
+  padding: 0 0.08em;
+}
+
+/* 原生 audio 播放器融入卡片 */
+audio {
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
